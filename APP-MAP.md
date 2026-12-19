@@ -1,13 +1,13 @@
 # Peta Aplikasi WARAS
 
 Tanggal: 19 Desember 2026
-Checkout: `~/workspace/waras/waras` (HEAD `e6be35a`, 22 November 2026)
+Basis: `main` `e6be35a` (22 November 2026), diverifikasi ulang terhadap GitHub `main` pada 19 Desember 2026. Saat verifikasi, `main` masih di commit yang sama, jadi tidak ada layar atau route yang ditambahkan sesudah 22 November 2026 dan belum masuk peta ini.
 
-UI adalah halaman HTML statis di crate `waras-web`, ditanam ke biner dengan rust-embed dan disajikan oleh `waras-api`. Setiap layar punya satu file HTML dan satu file JS. Semua layar kecuali Portal Pasien memuat `js/app.js` sebagai kerangka bersama. Route halaman didaftarkan di `crates/waras-api/src/lib.rs` dan disajikan oleh `crates/waras-api/src/web.rs`.
+UI adalah halaman HTML statis di crate `waras-web`, ditanam ke biner dengan rust-embed dan disajikan oleh `waras-api`. Setiap layar punya satu file HTML dan satu file JS. Semua layar kecuali Portal Pasien memuat `js/app.js` sebagai kerangka bersama. Markup sidebar tidak dibuat oleh `app.js`: tautan navigasi diduplikasi di 25 file HTML pada tabel berikut, yaitu semua layar selain Masuk (`index.html`), termasuk Portal Pasien. `app.js` hanya mengatur perilaku shell dan menandai tautan aktif. Route halaman didaftarkan di `crates/waras-api/src/lib.rs` dan disajikan oleh `crates/waras-api/src/web.rs`.
 
 | Layar/Route | Seksi/tombol utama | File pemilik |
 |---|---|---|
-| `/` Masuk | Formulir masuk ke WARAS | `crates/waras-web/assets/index.html`, `crates/waras-web/assets/js/login.js` |
+| `/` dan `/index.html` Masuk | Formulir masuk ke WARAS | `crates/waras-web/assets/index.html`, `crates/waras-web/assets/js/login.js` |
 | `/dashboard` Dashboard | Kunjungan 7 hari terakhir, tautan cepat | `crates/waras-web/assets/dashboard.html`, `crates/waras-web/assets/js/dashboard.js` |
 | `/registrasi` Registrasi dan Antrean | Daftarkan pasien, antrean hari ini, pendaftaran hari ini | `crates/waras-web/assets/registrasi.html`, `crates/waras-web/assets/js/registrasi.js` |
 | `/rme` Rekam Medis | Ringkasan pasien, tanda vital FHIR Observation | `crates/waras-web/assets/rme.html`, `crates/waras-web/assets/js/rme.js` |
@@ -33,11 +33,11 @@ UI adalah halaman HTML statis di crate `waras-web`, ditanam ke biner dengan rust
 | `/kepegawaian` Kepegawaian | Daftar pegawai, pegawai baru, jadwal shift hari ini | `crates/waras-web/assets/kepegawaian.html`, `crates/waras-web/assets/js/kepegawaian.js` |
 | `/laporan` Laporan dan SIRS | Kunjungan harian, 10 besar penyakit, SIRS RL1 RL2 RL3 | `crates/waras-web/assets/laporan.html`, `crates/waras-web/assets/js/laporan.js` |
 | `/pengaturan` Pengaturan dan Audit Trail | Mode dan instalasi, peran dan hak akses, audit trail | `crates/waras-web/assets/pengaturan.html`, `crates/waras-web/assets/js/pengaturan.js` |
-| Kerangka bersama | Navigasi dan perilaku bersama semua layar staf | `crates/waras-web/assets/js/app.js` |
+| Kerangka bersama | Perilaku shell dan penanda tautan aktif; bukan pemilik markup sidebar | `crates/waras-web/assets/js/app.js` |
 
 ## Backend/API
 
-Route API `/api/...` didaftarkan di `crates/waras-api/src/lib.rs`.
+Route API `/api/...` didaftarkan di `crates/waras-api/src/lib.rs`. Router API publik `/public/v1/...` didefinisikan di `crates/waras-api/src/public_api.rs` dan di-merge dari `crates/waras-api/src/lib.rs`.
 
 | Bagian | File pemilik |
 |---|---|
